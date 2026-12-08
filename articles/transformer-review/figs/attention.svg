@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="at ad"><title id="at">缩放点积注意力数据流</title><desc id="ad">X 经线性投影得到 Q K V，计算 QKᵀ/√d，掩码与 softmax 后与 V 相乘。</desc><defs><marker id="ahead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123a63"/></marker><pattern id="agrid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="rgba(18,58,99,0.05)"/></pattern></defs>
+<rect width="1200" height="460" fill="#fbfcfe"/>
+<rect width="1200" height="460" fill="url(#agrid)"/>
+<text x="48" y="38" font-family="'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="11.5" letter-spacing="2.2" fill="#5f7387">SCALED DOT-PRODUCT ATTENTION / 缩放点积注意力</text>
+<line x1="48" y1="54" x2="1152" y2="54" stroke="#123a63" stroke-width="2"/>
+<rect x="48" y="120" width="104" height="100" fill="#ffffff" stroke="#123a63" stroke-width="1.5" rx="0"/>
+<text x="100" y="162" text-anchor="middle" font-family="Georgia, 'Songti SC', 'SimSun', serif" font-size="30" fill="#10243a">X</text>
+<text x="100" y="188" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#5f7387">n × d</text>
+<text x="100" y="208" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="11.5" fill="#3a4c60">输入序列</text>
+<rect x="196" y="120" width="150" height="100" fill="#ffffff" stroke="#123a63" stroke-width="1.5" rx="0"/>
+<text x="271" y="158" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="15" fill="#123a63">W_q / W_k / W_v</text>
+<text x="271" y="184" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="12" fill="#3a4c60">线性投影</text>
+<text x="271" y="204" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="10" fill="#8b9cad">d → d</text>
+<rect x="388" y="116" width="74" height="36" fill="#ffffff" stroke="#123a63" stroke-width="1.5" rx="0"/>
+<text x="425" y="141" text-anchor="middle" font-family="Georgia, 'Songti SC', 'SimSun', serif" font-style="italic" font-size="20" fill="#123a63">Q</text>
+<rect x="388" y="160" width="74" height="36" fill="#ffffff" stroke="#123a63" stroke-width="1.5" rx="0"/>
+<text x="425" y="185" text-anchor="middle" font-family="Georgia, 'Songti SC', 'SimSun', serif" font-style="italic" font-size="20" fill="#123a63">K</text>
+<rect x="388" y="204" width="74" height="36" fill="#ffffff" stroke="#123a63" stroke-width="1.5" rx="0"/>
+<text x="425" y="229" text-anchor="middle" font-family="Georgia, 'Songti SC', 'SimSun', serif" font-style="italic" font-size="20" fill="#123a63">V</text>
+<rect x="500" y="120" width="154" height="100" fill="#ffffff" stroke="#123a63" stroke-width="1.5" rx="0"/>
+<text x="577" y="158" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#123a63">S = QKᵀ</text>
+<text x="577" y="184" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5f7387">S / √d_k</text>
+<text x="577" y="204" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="11.5" fill="#3a4c60">相似度矩阵</text>
+<rect x="692" y="120" width="160" height="100" fill="#ffffff" stroke="#123a63" stroke-width="1.5" rx="0"/>
+<text x="772" y="158" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#123a63">P = softmax</text>
+<text x="772" y="184" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#5f7387">mask → -∞</text>
+<text x="772" y="204" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="11.5" fill="#3a4c60">行归一化</text>
+<rect x="890" y="120" width="130" height="100" fill="#ffffff" stroke="#123a63" stroke-width="1.5" rx="0"/>
+<text x="955" y="158" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#123a63">O = PV</text>
+<text x="955" y="184" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="11.5" fill="#3a4c60">加权和</text>
+<rect x="1058" y="120" width="94" height="100" fill="#ffffff" stroke="#123a63" stroke-width="1.5" rx="0"/>
+<text x="1105" y="162" text-anchor="middle" font-family="Georgia, 'Songti SC', 'SimSun', serif" font-size="30" fill="#10243a">O</text>
+<text x="1105" y="188" text-anchor="middle" font-family="'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="11" fill="#5f7387">n × d</text>
+<line x1="152" y1="170" x2="192" y2="170" stroke="#123a63" stroke-width="1.5" marker-end="url(#ahead)"/>
+<line x1="346" y1="170" x2="384" y2="170" stroke="#123a63" stroke-width="1.5" marker-end="url(#ahead)"/>
+<line x1="462" y1="170" x2="496" y2="170" stroke="#123a63" stroke-width="1.5" marker-end="url(#ahead)"/>
+<line x1="654" y1="170" x2="688" y2="170" stroke="#123a63" stroke-width="1.5" marker-end="url(#ahead)"/>
+<line x1="852" y1="170" x2="886" y2="170" stroke="#123a63" stroke-width="1.5" marker-end="url(#ahead)"/>
+<line x1="1020" y1="170" x2="1054" y2="170" stroke="#123a63" stroke-width="1.5" marker-end="url(#ahead)"/>
+<rect x="720" y="264" width="21" height="21" fill="rgba(58,125,175,0.100)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="742" y="264" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="764" y="264" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="786" y="264" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="808" y="264" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="830" y="264" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="852" y="264" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="874" y="264" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="720" y="286" width="21" height="21" fill="rgba(58,125,175,0.306)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="742" y="286" width="21" height="21" fill="rgba(58,125,175,0.100)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="764" y="286" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="786" y="286" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="808" y="286" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="830" y="286" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="852" y="286" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="874" y="286" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="720" y="308" width="21" height="21" fill="rgba(58,125,175,0.513)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="742" y="308" width="21" height="21" fill="rgba(58,125,175,0.375)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="764" y="308" width="21" height="21" fill="rgba(58,125,175,0.238)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="786" y="308" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="808" y="308" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="830" y="308" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="852" y="308" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="874" y="308" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="720" y="330" width="21" height="21" fill="rgba(58,125,175,0.100)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="742" y="330" width="21" height="21" fill="rgba(58,125,175,0.650)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="764" y="330" width="21" height="21" fill="rgba(58,125,175,0.581)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="786" y="330" width="21" height="21" fill="rgba(58,125,175,0.513)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="808" y="330" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="830" y="330" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="852" y="330" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="874" y="330" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="720" y="352" width="21" height="21" fill="rgba(58,125,175,0.306)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="742" y="352" width="21" height="21" fill="rgba(58,125,175,0.306)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="764" y="352" width="21" height="21" fill="rgba(58,125,175,0.306)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="786" y="352" width="21" height="21" fill="rgba(58,125,175,0.306)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="808" y="352" width="21" height="21" fill="rgba(58,125,175,0.306)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="830" y="352" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="852" y="352" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="874" y="352" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="720" y="374" width="21" height="21" fill="rgba(58,125,175,0.513)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="742" y="374" width="21" height="21" fill="rgba(58,125,175,0.581)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="764" y="374" width="21" height="21" fill="rgba(58,125,175,0.650)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="786" y="374" width="21" height="21" fill="rgba(58,125,175,0.100)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="808" y="374" width="21" height="21" fill="rgba(58,125,175,0.169)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="830" y="374" width="21" height="21" fill="rgba(58,125,175,0.238)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="852" y="374" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="874" y="374" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="720" y="396" width="21" height="21" fill="rgba(58,125,175,0.100)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="742" y="396" width="21" height="21" fill="rgba(58,125,175,0.238)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="764" y="396" width="21" height="21" fill="rgba(58,125,175,0.375)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="786" y="396" width="21" height="21" fill="rgba(58,125,175,0.513)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="808" y="396" width="21" height="21" fill="rgba(58,125,175,0.650)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="830" y="396" width="21" height="21" fill="rgba(58,125,175,0.169)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="852" y="396" width="21" height="21" fill="rgba(58,125,175,0.306)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="874" y="396" width="21" height="21" fill="rgba(18,58,99,0.035)" stroke="rgba(18,58,99,0.08)"/>
+<rect x="720" y="418" width="21" height="21" fill="rgba(58,125,175,0.306)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="742" y="418" width="21" height="21" fill="rgba(58,125,175,0.513)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="764" y="418" width="21" height="21" fill="rgba(58,125,175,0.100)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="786" y="418" width="21" height="21" fill="rgba(58,125,175,0.306)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="808" y="418" width="21" height="21" fill="rgba(58,125,175,0.513)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="830" y="418" width="21" height="21" fill="rgba(58,125,175,0.100)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="852" y="418" width="21" height="21" fill="rgba(58,125,175,0.306)" stroke="rgba(18,58,99,0.18)"/>
+<rect x="874" y="418" width="21" height="21" fill="rgba(58,125,175,0.513)" stroke="rgba(18,58,99,0.18)"/>
+<text x="720" y="250" font-family="'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="10.5" letter-spacing="1.8" fill="#5f7387">P : n × n（下三角为 causal）</text>
+<text x="720" y="448" font-family="'Cascadia Mono', Consolas, 'Liberation Mono', monospace" font-size="10.5" letter-spacing="1.2" fill="#8b9cad">O(n²d) · 显存 O(n²)</text>
+<text x="48" y="408" font-family="Georgia, 'Songti SC', 'SimSun', serif" font-style="italic" font-size="24" fill="#10243a">Attention(Q, K, V) = softmax(QKᵀ / √d_k) V</text>
+<text x="48" y="438" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="12" fill="#5f7387">缩放使 logits 的方差保持在可训练区间；mask 在 softmax 之前注入，而不是之后置零。</text></svg>

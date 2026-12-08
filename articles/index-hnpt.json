@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "column": "HNPT 专栏",
+  "generated_at": "2026-12-08T17:57:36Z",
+  "important_index": "articles/hnpt-important.json",
+  "articles": [
+    "transformer-review",
+    "hnpt-lab-01"
+  ]
+}
