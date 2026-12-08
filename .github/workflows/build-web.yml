@@ -10,7 +10,12 @@ on:
       - 'assets/**'
       - 'pages/**'
       - 'articles/**'
+      - 'favicon/**'
       - '*.html'
+      - 'CNAME'
+      - 'LICENSE'
+      - 'LICENSE-CONTENT'
+      - 'NOTICE'
       - 'deps-sw.js'
       - '.github/scripts/**'
       - '.github/workflows/build-web.yml'
@@ -26,6 +31,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -75,12 +81,12 @@ jobs:
       - name: Check source (no ?v=, references valid, position rules)
         run: python3 .github/scripts/build.py --check
 
-      - name: Build dist (minify + bundle + prune + stamp + verify)
+      - name: Build dist (index + minify + bundle + prune + stamp + verify)
         env:
           CLOSURE_JAR: /tmp/closure-compiler.jar
           ESBUILD_BIN: /tmp/buildtools/node_modules/.bin/esbuild
           NODE_PATH: /tmp/buildtools/node_modules
-        run: python3 .github/scripts/build.py --out dist --minify
+        run: python3 .github/scripts/build.py --out dist --minify --index
 
       - name: Compile service worker (Closure SIMPLE)
         run: CLOSURE_JAR=/tmp/closure-compiler.jar python3 .github/scripts/build-sw.py --out dist
@@ -108,3 +114,13 @@ jobs:
               commit -qm "build: ${GITHUB_SHA::7} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           git push -q --force "$REMOTE" HEAD:web
           echo "已发布到 web 分支"
+
+      - name: Notify Slack on failure
+        if: failure()
+        continue-on-error: true
+        uses: slackapi/slack-github-action@v1.23.0
+        with:
+          payload: |
+            {"text": "build-web 失败：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"}
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK }}

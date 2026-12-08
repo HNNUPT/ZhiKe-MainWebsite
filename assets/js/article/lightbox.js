@@ -3,7 +3,7 @@ import { state } from './state.js';
 
 function ensureLightbox() {
     if (!state.lightboxPromise) {
-        state.lightboxPromise = import('../../assets/js/csr/article/lightbox.js')
+        state.lightboxPromise = import('../csr/article/lightbox.js')
             .then((mod) => {
                 const api = mod.enhanceLightbox($('artBody'));
                 window.ZZKXS = window.ZZKXS || {};

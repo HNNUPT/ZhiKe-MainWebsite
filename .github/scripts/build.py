@@ -7,12 +7,14 @@
 - build = 对"最终被引用的产物"归一化后求 sha256（16 位），压缩后计算（工具/内容变化都会换 build）。
 
 用法：
-    python3 .github/scripts/build.py --check                  # 校验 main 干净
+    python3 .github/scripts/build.py --check                  # 校验 main 干净（不写任何文件）
     python3 .github/scripts/build.py --out dist               # 仅复制 + stamp + verify（无压缩）
     python3 .github/scripts/build.py --out dist --minify      # 压缩/打包 + 剪枝 + stamp + verify
+    python3 .github/scripts/build.py --out dist --minify --index   # 另在产物内生成文章索引
        环境：CLOSURE_JAR=/tmp/closure-compiler.jar
              ESBUILD_BIN=esbuild（或 node_modules/.bin/esbuild）
              NODE_PATH=node_modules（clean-css 模块）
+    --index 只写 <out>/articles/，不会修改 main 的工作区。
 """
 import argparse
 import hashlib
@@ -28,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 EXCLUDE_DIRS = {'.git', '.github', 'tools', 'defualt-public', 'node_modules', '__pycache__'}
-EXCLUDE_FILES = {'tech.md'}
+EXCLUDE_FILES = {'tech.md', 'README.md', 'README.zh.md', '.gitignore', '.gitattributes'}
 SKIP_ASSET_PATHS = ('/assets/vendor/', '/assets/deps/deps.json', '/assets/deps/deps-sw.js',
                     '/assets/deps/build.json', '/assets/deps/site-assets.json')
 AUDIT_SKIP = {'assets/deps/loader.js', 'assets/js/setting.js'}
@@ -195,13 +197,17 @@ def audit():
 # ---------- 复制 / 压缩 / 打包 ----------
 
 def copy_site(out):
+    out = out.resolve()
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    for item in ROOT.iterdir():
+    for item in list(ROOT.iterdir()):
         if item.name in EXCLUDE_DIRS:
             continue
         if item.name.startswith('.checkprofile'):   # 本地回归脚本的浏览器临时目录
+            continue
+        resolved = item.resolve()
+        if resolved == out or out in resolved.parents:   # 输出目录不能拷进自己
             continue
         target = out / item.name
         if item.is_dir():
@@ -390,14 +396,10 @@ def prune(out, minified_js, minified_css):
         if ESM_RE.search(path.read_text(encoding='utf-8', errors='replace')):
             path.unlink()
             removed += 1
-    # 不再使用的清单与开发页
+    # 不再使用的清单
     for extra in (out / 'assets/deps/site-assets.json', out / 'deps-sw.js'):
         if extra.is_file():
             extra.unlink()
-            removed += 1
-    for dev in (out / 'pages/forTest',):
-        if dev.exists():
-            shutil.rmtree(dev)
             removed += 1
     return removed
 
@@ -480,8 +482,34 @@ def stamp_tree(out, build):
     return stats
 
 
-def verify_dir(out, expect_build=None, minified=False):
+def generate_indexes(out):
+    """在产物目录内生成文章索引（不写 main）。"""
+    script = ROOT / '.github' / 'scripts' / 'art-idx.py'
+    subprocess.run([sys.executable, str(script), '--out', str(out.resolve()), '--write'],
+                   check=True, cwd=str(ROOT))
+
+
+def verify_dir(out, expect_build=None, minified=False, expect_index=False):
     problems = []
+
+    if (out / 'dist').exists():
+        problems.append('产物根目录不应包含 dist/（copy_site 自拷贝）')
+    if minified:
+        for rel in ('deps-sw.js', 'assets/deps/site-assets.json'):
+            if (out / rel).exists():
+                problems.append('产物中不应存在 %s' % rel)
+        for rel in ('.nojekyll', 'CNAME'):
+            if not (out / rel).is_file():
+                problems.append('产物缺少 %s' % rel)
+    if expect_index:
+        indexes = sorted((out / 'articles').glob('index-*.json'))
+        if not indexes:
+            problems.append('未生成文章索引 articles/index-*.json')
+        for path in indexes:
+            try:
+                json.loads(path.read_text(encoding='utf-8'))
+            except (OSError, ValueError):
+                problems.append('%s 不是合法 JSON' % path.relative_to(out))
 
     def out_target(page, url):
         rel = strip_version(url).split('#', 1)[0]
@@ -598,6 +626,7 @@ def main():
     ap.add_argument('--out')
     ap.add_argument('--verify')
     ap.add_argument('--minify', action='store_true')
+    ap.add_argument('--index', action='store_true', help='构建期生成文章索引到产物')
     args = ap.parse_args()
 
     if args.check:
@@ -611,6 +640,9 @@ def main():
 
     out = Path(args.out)
     copy_site(out)
+    if args.index:
+        generate_indexes(out)
+        print('  文章索引：已生成到 %s/articles' % out)
 
     jar = os.environ.get('CLOSURE_JAR', '/tmp/closure-compiler.jar')
     esbuild = os.environ.get('ESBUILD_BIN', 'esbuild')
@@ -645,7 +677,7 @@ def main():
 
     stats = stamp_tree(out, build)
     print('build=%s  stamp: html=%d js=%d -> %s' % (build, stats['html'], stats['js'], out))
-    return verify_dir(out, build, minified=args.minify)
+    return verify_dir(out, build, minified=args.minify, expect_index=args.index)
 
 
 if __name__ == '__main__':

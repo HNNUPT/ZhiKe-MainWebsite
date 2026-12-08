@@ -2,7 +2,9 @@
 """文章索引生成器：由 articles/*/info.json 生成栏目 index.json 与 important 索引。
 
 用法（仓库根目录）：
-    python3 .github/scripts/art-idx.py --write
+    python3 .github/scripts/art-idx.py --out . --write        # 本地预览：写入仓库（生成物已 gitignore）
+    python3 .github/scripts/art-idx.py --out dist --write     # 构建：写入产物目录
+    python3 .github/scripts/art-idx.py --out dist --check     # 本地门禁：有漂移则退出 1
 
 规则：
 - 只处理 articles/<slug>/info.json；slug 须匹配 ^[a-z0-9][a-z0-9-]*$
@@ -10,6 +12,8 @@
 - draft 文章不进入任何索引
 - 栏目索引字段：schema / column / generated_at / important_index / articles（仅路径名，date 倒序）
 - important 为可选的小写连字符字符串；写入该栏目的 <name>-important.json
+- 只写 --out 指定目录；未指定时会拒绝 --write（避免生成物进入 main）
+- generated_at 优先取 SOURCE_DATE_EPOCH，其次 git 当前提交时间，最后当前时间（保证构建可复现）
 - 使用 git ls-files 枚举；无 git 时退回 glob
 """
 import argparse
@@ -75,10 +79,36 @@ def parse_date(slug, info):
     return date
 
 
+def source_timestamp():
+    """生成时间戳：优先 SOURCE_DATE_EPOCH，其次当前提交时间，最后当前时间。"""
+    epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    if epoch:
+        try:
+            return datetime.fromtimestamp(int(epoch), timezone.utc)
+        except ValueError:
+            pass
+    try:
+        out = subprocess.run(
+            ["git", "log", "-1", "--format=%ct"],
+            cwd=str(ROOT), capture_output=True, text=True, check=True
+        ).stdout.strip()
+        if out:
+            return datetime.fromtimestamp(int(out), timezone.utc)
+    except (subprocess.CalledProcessError, FileNotFoundError, ValueError):
+        pass
+    return datetime.now(timezone.utc)
+
+
 def main():
     parser = argparse.ArgumentParser(description="生成文章栏目索引")
-    parser.add_argument("--write", action="store_true", help="写入 JSON（默认只预览）")
+    parser.add_argument("--write", action="store_true", help="写入 JSON（必须同时指定 --out）")
+    parser.add_argument("--out", help="输出根目录；生成物写到 <out>/articles/…")
+    parser.add_argument("--check", action="store_true", help="与 <out> 比较，有变化时退出 1")
     args = parser.parse_args()
+
+    if args.write and not args.out:
+        raise SystemExit("拒绝写仓库根：--write 必须显式指定 --out（本地预览可 --out .）")
+    out_root = Path(args.out).resolve() if args.out else ROOT
 
     config = load_config()
     columns = config["columns"]
@@ -115,7 +145,7 @@ def main():
         if cover and not (info_path.parent / cover).exists():
             print(f"WARN: {slug} 的 cover 不存在：{cover}", file=sys.stderr)
 
-    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    now = source_timestamp().replace(microsecond=0).isoformat().replace("+00:00", "Z")
     changed = []
     for column, index_path in columns.items():
         items = sorted(groups[column], key=lambda x: (x["date"], x["slug"]), reverse=True)
@@ -135,7 +165,7 @@ def main():
             "articles": [x["slug"] for x in imp_items],
         }
         for path, obj in ((index_path, index_obj), (imp_path, imp_obj)):
-            target = ROOT / path
+            target = out_root / path
             text = json.dumps(obj, ensure_ascii=False, indent=2) + "\n"
             old = target.read_text(encoding="utf-8") if target.exists() else None
             # generated_at 每次都会变；内容对比时忽略时间戳
@@ -163,7 +193,10 @@ def main():
         print(f"更新 {len(set(changed))} 个文件；时间戳 {now}")
     else:
         print(f"预览完成；将有 {len(changed)} 个文件变化（加 --write 写入）")
+    if args.check and changed:
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -2,5 +2,8 @@
 
 /tools/
 /defualt-public/
+/dist/
+/articles/index-*.json
+/articles/*-important.json
 .checkprofile*
 __pycache__/
