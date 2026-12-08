@@ -115,8 +115,8 @@ async function main() {
     results.push({ ok: false });
   } finally {
     try { if (ws) ws.close(); } catch (e) {}
-    try { edge.kill(); } catch (e) {}
-    await sleep(1200);
+    try { edge.kill('SIGKILL'); } catch (e) { try { edge.kill(); } catch (e2) {} }
+    await sleep(2500);
     try { fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 500 }); } catch (e) {}
     const secs = ((Date.now() - t0) / 1000).toFixed(1);
     const failed = results.filter(r => !r.ok).length;

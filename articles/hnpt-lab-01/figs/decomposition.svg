@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="figTitle figDesc">
+  <title id="figTitle">拆题路径</title>
+  <desc id="figDesc">从现象、参量、模型到预测的四个阶段，每一步都要留下可被推翻的预测。</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#123a63" stroke-opacity="0.045"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#123a63"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="520" fill="#fbfcfe"/>
+  <rect width="1200" height="520" fill="url(#grid)"/>
+
+  <text x="56" y="52" font-family="'Cascadia Mono', Consolas, monospace" font-size="12" letter-spacing="3" fill="#5f7387">PROBLEM DECOMPOSITION / 拆题路径</text>
+  <text x="1144" y="52" text-anchor="end" font-family="'Cascadia Mono', Consolas, monospace" font-size="11" letter-spacing="2" fill="#8b9cad">HNPT · LAB NOTE 01</text>
+  <line x1="56" y1="70" x2="1144" y2="70" stroke="#123a63" stroke-width="2"/>
+
+  <g>
+    <rect x="56" y="118" width="228" height="150" fill="#ffffff" stroke="#123a63"/>
+    <rect x="56" y="118" width="228" height="3" fill="#123a63"/>
+    <text x="76" y="153" font-family="Georgia, 'Songti SC', SimSun, serif" font-style="italic" font-size="18" fill="#123a63">01</text>
+    <text x="76" y="196" font-family="Georgia, 'Songti SC', SimSun, serif" font-size="28" fill="#10243a">现象</text>
+    <text x="76" y="220" font-family="'Cascadia Mono', Consolas, monospace" font-size="10" letter-spacing="2" fill="#8b9cad">PHENOMENON</text>
+    <text x="76" y="250" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" fill="#3a4c60">我们看到了什么</text>
+  </g>
+
+  <g>
+    <rect x="332" y="118" width="228" height="150" fill="#ffffff" stroke="#123a63"/>
+    <rect x="332" y="118" width="228" height="3" fill="#123a63"/>
+    <text x="352" y="153" font-family="Georgia, 'Songti SC', SimSun, serif" font-style="italic" font-size="18" fill="#123a63">02</text>
+    <text x="352" y="196" font-family="Georgia, 'Songti SC', SimSun, serif" font-size="28" fill="#10243a">参量</text>
+    <text x="352" y="220" font-family="'Cascadia Mono', Consolas, monospace" font-size="10" letter-spacing="2" fill="#8b9cad">PARAMETERS</text>
+    <text x="352" y="250" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" fill="#3a4c60">什么在控制它</text>
+  </g>
+
+  <g>
+    <rect x="608" y="118" width="228" height="150" fill="#ffffff" stroke="#123a63"/>
+    <rect x="608" y="118" width="228" height="3" fill="#123a63"/>
+    <text x="628" y="153" font-family="Georgia, 'Songti SC', SimSun, serif" font-style="italic" font-size="18" fill="#123a63">03</text>
+    <text x="628" y="196" font-family="Georgia, 'Songti SC', SimSun, serif" font-size="28" fill="#10243a">模型</text>
+    <text x="628" y="220" font-family="'Cascadia Mono', Consolas, monospace" font-size="10" letter-spacing="2" fill="#8b9cad">MODEL</text>
+    <text x="628" y="250" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" fill="#3a4c60">写出可检验的关系</text>
+  </g>
+
+  <g>
+    <rect x="884" y="118" width="228" height="150" fill="#ffffff" stroke="#123a63"/>
+    <rect x="884" y="118" width="228" height="3" fill="#9a5b2e"/>
+    <text x="904" y="153" font-family="Georgia, 'Songti SC', SimSun, serif" font-style="italic" font-size="18" fill="#9a5b2e">04</text>
+    <text x="904" y="196" font-family="Georgia, 'Songti SC', SimSun, serif" font-size="28" fill="#10243a">预测</text>
+    <text x="904" y="220" font-family="'Cascadia Mono', Consolas, monospace" font-size="10" letter-spacing="2" fill="#8b9cad">PREDICTION</text>
+    <text x="904" y="250" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" fill="#3a4c60">测什么、怎么测</text>
+  </g>
+
+  <line x1="292" y1="193" x2="322" y2="193" stroke="#123a63" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="568" y1="193" x2="598" y2="193" stroke="#123a63" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="844" y1="193" x2="874" y2="193" stroke="#123a63" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <line x1="56" y1="330" x2="1144" y2="330" stroke="#d5dee8"/>
+  <text x="56" y="360" font-family="'Cascadia Mono', Consolas, monospace" font-size="10.5" letter-spacing="2.5" fill="#8b9cad">FALSIFIABILITY / 可检验性</text>
+  <text x="1144" y="360" text-anchor="end" font-family="'Cascadia Mono', Consolas, monospace" font-size="10.5" letter-spacing="2" fill="#8b9cad">MEASURE · RECORD · REPRODUCE</text>
+  <text x="56" y="398" font-family="Georgia, 'Songti SC', SimSun, serif" font-style="italic" font-size="20" fill="#3a4c60">每一步都要留下一个可以被数据推翻的预测。</text>
+
+  <line x1="56" y1="436" x2="1144" y2="436" stroke="#d5dee8"/>
+  <text x="56" y="484" font-family="Georgia, 'Songti SC', SimSun, serif" font-style="italic" font-size="23" fill="#10243a">把现象变成问题，把问题变成测量，把测量变成证据。</text>
+</svg>

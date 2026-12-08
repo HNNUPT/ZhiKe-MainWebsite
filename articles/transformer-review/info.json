@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "title": "Transformer 全栈解剖",
+  "titleEn": "The Transformer Stack: Mathematics, Code, Applications, and FPGA Deployment",
+  "summary": "从缩放点积注意力出发，逐层拆解 Transformer 的数学、训练、代码、跨领域应用与 FPGA 推理部署；把同一组算子放进 PyTorch、CUDA、HLS 与 RTL 四种实现里对照。",
+  "date": "2026-11-12",
+  "updated": "2026-11-12",
+  "authors": [
+    1027,
+    2048,
+    4096,
+    8192
+  ],
+  "editors": [],
+  "column": "HNPT 专栏",
+  "series": "实验室",
+  "no": "10",
+  "kind": "REVIEW",
+  "reading": 38,
+  "tags": [
+    "Transformer",
+    "深度学习",
+    "FPGA",
+    "量化",
+    "综述"
+  ],
+  "cover": "figs/cover.svg",
+  "license": "",
+  "draft": false,
+  "demo": true,
+  "featured": false
+}

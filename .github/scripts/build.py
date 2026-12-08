@@ -201,6 +201,8 @@ def copy_site(out):
     for item in ROOT.iterdir():
         if item.name in EXCLUDE_DIRS:
             continue
+        if item.name.startswith('.checkprofile'):   # 本地回归脚本的浏览器临时目录
+            continue
         target = out / item.name
         if item.is_dir():
             shutil.copytree(item, target, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
@@ -282,6 +284,8 @@ def pre_rewrite_import_meta(out):
                            "'/assets/vendor/hljs/styles/github.min.css'")
         new = new.replace("new URL('../../../vendor/hljs/styles/github-dark.min.css', import.meta.url).href",
                           "'/assets/vendor/hljs/styles/github-dark.min.css'")
+        new = new.replace("new URL('../../../vendor/hljs/languages/', import.meta.url).href",
+                          "'/assets/vendor/hljs/languages/'")
         if new != text:
             path.write_text(new, encoding='utf-8', newline='\n')
 
@@ -503,6 +507,9 @@ def verify_dir(out, expect_build=None, minified=False):
         for url in js_refs(text):
             if not VERSION_RE.search(url):
                 problems.append('%s: import 未加版本 %s' % (path.relative_to(out), url))
+            target = out_target(path, url)
+            if target is None or not target.is_file():
+                problems.append('%s: import 指向的文件不存在 %s' % (path.relative_to(out), url))
     if minified:
         for path in out.rglob('*'):
             if not path.is_file():
@@ -514,11 +521,20 @@ def verify_dir(out, expect_build=None, minified=False):
                 problems.append('%s: web 中不应保留未压缩 JS' % rel)
             if path.suffix == '.css' and not rel.endswith('.min.css'):
                 problems.append('%s: web 中不应保留未压缩 CSS' % rel)
+        # 动态白名单：不能残留原名；出现了就必须带 ?v=
+        dyn_hits = 0
         for path in out.rglob('*.js'):
             text = path.read_text(encoding='utf-8', errors='replace')
             for old, repl in DYNAMIC_REWRITES:
-                if ("'" + repl + "'") in text and VERSION_RE.search(text.split("'" + repl + "'")[1][:20]) is None:
-                    pass  # 版本号在 stamp 阶段补，verify 不强制
+                if old in text:
+                    problems.append('%s: 动态引用仍是原文件 %s' % (path.relative_to(out), old))
+                pattern = re.compile(re.escape(repl) + r'(\?v=[0-9a-f]{6,16})?')
+                for m in pattern.finditer(text):
+                    dyn_hits += 1
+                    if not VERSION_RE.search(m.group(0)):
+                        problems.append('%s: 动态引用未带版本 %s' % (path.relative_to(out), repl))
+        if dyn_hits == 0:
+            problems.append('未找到任何动态白名单引用（构建可能没有改写动态加载路径）')
     if expect_build:
         wrong = []
         for path in out.rglob('*.html'):

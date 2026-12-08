@@ -36,7 +36,8 @@
       "css": [
         "hljs/styles/github.min.css",
         "hljs/styles/github-dark.min.css"
-      ]
+      ],
+      "injectCss": false
     }
   }
 }

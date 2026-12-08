@@ -24,8 +24,16 @@ def main():
         cmd += ['--browser', args.browser]
     rc = subprocess.run(cmd, cwd=ROOT).returncode
     # 清理可能残留的临时 profile（浏览器进程退出有延迟）
-    import glob, shutil, time
+    import glob, shutil, subprocess as sp, time
     time.sleep(1.5)
+    exe = shutil.which('powershell.exe')
+    if exe:
+        sp.run([exe, '-NoProfile', '-Command',
+                "Get-CimInstance Win32_Process -Filter \"Name='msedge.exe'\" | "
+                "Where-Object { $_.CommandLine -like '*checkprofile*' } | "
+                "ForEach-Object { Stop-Process -Id $_.ProcessId -Force }"],
+               capture_output=True)
+        time.sleep(2)
     for d in glob.glob(str(ROOT / '.checkprofile-*')):
         shutil.rmtree(d, ignore_errors=True)
     return rc

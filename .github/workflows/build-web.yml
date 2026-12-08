@@ -12,7 +12,6 @@ on:
       - 'articles/**'
       - '*.html'
       - 'deps-sw.js'
-      - 'tools/**'
       - '.github/scripts/**'
       - '.github/workflows/build-web.yml'
   workflow_dispatch:

@@ -10,7 +10,7 @@
    ============================================================ */
 
 import { parseInline } from './inline.js';
-import { renderInlines } from './html.js';
+import { renderInlines } from '../render/html.js';
 import { FNREF_MARK, FNDEF_MARK, MARK_END } from './utils.js';
 
 const EXPLICIT_RE = /^ {0,3}\[\^(\d+)\]:[ \t]*(.*)$/;

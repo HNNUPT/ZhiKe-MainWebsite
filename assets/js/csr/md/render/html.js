@@ -6,8 +6,8 @@
      - 代码输出 <pre class="art-code" data-lang><code class="language-*">，交给代码渲染器
    ============================================================ */
 
-import { escapeHtml, isExternalUrl, inlinesToText, resolveUrl, FNREF_MARK, FNDEF_MARK, MARK_END } from './utils.js';
-import { labelFor } from './callouts.js';
+import { escapeHtml, isExternalUrl, resolveUrl, FNREF_MARK, FNDEF_MARK, MARK_END } from '../core/utils.js';
+import { labelFor } from '../core/callouts.js';
 
 export function renderHtml(blocks, ctx) {
     return (blocks || []).map((b) => renderBlock(b, ctx)).join('\n');
@@ -27,7 +27,9 @@ function renderInline(t, ctx) {
         case 'kbd': return '<kbd class="art-kbd">' + escapeHtml(t.text) + '</kbd>';
         case 'break': return '<br>';
         case 'math': return mathSpan(t.tex, t.display, t.delim);
-        case 'link': return renderLink(t, ctx);
+        case 'link':
+            if (ctx && ctx.linkMode === 'none') { return renderInlines(t.children, ctx); }
+            return renderLink(t, ctx);
         case 'image': return renderImage(t, ctx);
         case 'fnref': return FNREF_MARK + t.seq + MARK_END;
         default: return escapeHtml(t.text || '');
@@ -152,22 +154,4 @@ function renderCode(b) {
     const cls = lang ? ' class="language-' + escapeHtml(lang) + '"' : '';
     const data = lang ? ' data-lang="' + escapeHtml(lang) + '"' : '';
     return '<pre class="art-code"' + data + '><code' + cls + '>' + escapeHtml(b.text) + '</code></pre>';
-}
-
-/** 从 BlockToken 树收集目录（标题顺序；含引用/列表内标题） */
-export function collectToc(blocks) {
-    const toc = [];
-    const walk = (list) => {
-        (list || []).forEach((b) => {
-            if (b.type === 'heading') {
-                toc.push({ level: b.level, id: b.id, text: inlinesToText(b.inlines) });
-            } else if (b.type === 'blockquote' || b.type === 'callout') {
-                walk(b.blocks);
-            } else if (b.type === 'list') {
-                (b.items || []).forEach((it) => walk(it.blocks));
-            }
-        });
-    };
-    walk(blocks);
-    return toc;
 }

@@ -28,7 +28,8 @@ assets/vendor/
 
 - KaTeX：`https://registry.npmjs.org/katex/-/katex-0.19.0.tgz`（解包 `dist/` 与 `LICENSE`）
 - highlight.js：`https://registry.npmjs.org/@highlightjs/cdn-assets/-/cdn-assets-11.12.0.tgz`（解包 `highlight.min.js`、`styles/github*.min.css`、`LICENSE`）
-- 不做任何源码修改，升级时整包替换；文件版本号写在 `assets/deps/loader.js` 的 `DEPS` 常量里（升级需同步，`?v=` 查询串用于破缓存）。
+- 不做任何源码修改，升级时整包替换；**版本号写在 `assets/deps/deps.json`**（升级改这里即可，`?v=` 查询串用于破缓存）。
+- 升级后新版本号最长需 **30 分钟**才会在所有页面生效（`deps.json` 由 SW 缓存 + 30 分钟静默刷新）。
 
 ## 缓存策略（重要）
 
