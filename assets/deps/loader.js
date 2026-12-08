@@ -26,7 +26,7 @@
         },
         deps: {
             katex: { version: '0.19.0', js: 'katex/katex.min.js', css: ['katex/katex.min.css'] },
-            hljs: { version: '11.12.0', js: 'hljs/highlight.min.js', css: ['hljs/styles/github.min.css', 'hljs/styles/github-dark.min.css'] }
+            hljs: { version: '11.12.0', js: 'hljs/highlight.min.js', css: ['hljs/styles/github.min.css', 'hljs/styles/github-dark.min.css'], injectCss: false }
         }
     };
 
@@ -396,7 +396,9 @@
                 /* CSS 与 JS **并行**请求：两者互不依赖（JS 执行时不渲染公式，
                    真正渲染发生在 load() resolve 之后，那时 CSS 也已就位）。
                    旧实现是"等 CSS 全部加载完再发 JS"，在慢网下白白多付一个 RTT。 */
-                var cssJob = Promise.all((dep.css || []).map(function (rel) { return injectCss(depUrl(dep, rel)); }));
+                var cssJob = dep.injectCss === false
+                      ? Promise.resolve([])
+                      : Promise.all((dep.css || []).map(function (rel) { return injectCss(depUrl(dep, rel)); }));
                 var jsJob = injectScript(depUrl(dep, dep.js), false);
                 return Promise.all([cssJob, jsJob]);
             }).then(function (results) {

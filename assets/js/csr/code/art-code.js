@@ -12,13 +12,82 @@ const HLJS_CSS = {
     dark: new URL('../../../vendor/hljs/styles/github-dark.min.css', import.meta.url).href
 };
 
+/* 物理 / ML / 硬件仿真常用语言：在 common 构建之外按需加载独立模块。 */
+const EXTRA_LANGS_BASE = new URL('../../../vendor/hljs/languages/', import.meta.url).href;
+const EXTRA_LANG_FILES = {
+    verilog: 'verilog.min.js',
+    matlab: 'matlab.min.js',
+    vhdl: 'vhdl.min.js',
+    julia: 'julia.min.js',
+    fortran: 'fortran.min.js',
+    mathematica: 'mathematica.min.js',
+    latex: 'latex.min.js',
+    glsl: 'glsl.min.js',
+    cuda: 'cuda.min.js'
+};
+const LANG_ALIASES = {
+    octave: 'matlab',
+    wolfram: 'mathematica',
+    systemverilog: 'verilog'
+};
+const LANGUAGE_RE = /language-([a-z0-9_+-]+)/i;
+const languagePromises = new Map();
+
+function registerLanguageAliases() {
+    const hljs = window.hljs;
+    if (!hljs || typeof hljs.registerAliases !== 'function') { return; }
+    Object.entries(LANG_ALIASES).forEach(([alias, target]) => {
+        if (hljs.getLanguage(alias) || !hljs.getLanguage(target)) { return; }
+        try {
+            hljs.registerAliases([alias], { languageName: target });
+        } catch (e) { /* 忽略重复注册 */ }
+    });
+}
+
+function loadLanguageModule(lang) {
+    const target = LANG_ALIASES[lang] || lang;
+    const file = EXTRA_LANG_FILES[target];
+    const hljs = window.hljs;
+    if (!file || !hljs || typeof hljs.getLanguage !== 'function') { return Promise.resolve(true); }
+    if (hljs.getLanguage(target)) { return Promise.resolve(true); }
+    if (languagePromises.has(target)) { return languagePromises.get(target); }
+
+    const promise = new Promise((resolve) => {
+        const script = document.createElement('script');
+        script.src = EXTRA_LANGS_BASE + file;
+        script.async = true;
+        script.onload = () => resolve(true);
+        script.onerror = () => {
+            languagePromises.delete(target);
+            resolve(false);
+        };
+        document.head.appendChild(script);
+    });
+    languagePromises.set(target, promise);
+    return promise;
+}
+
+async function loadLanguagesFor(codes) {
+    const langs = new Set();
+    codes.forEach((code) => {
+        const m = LANGUAGE_RE.exec(code.className);
+        if (m) { langs.add(m[1].toLowerCase()); }
+    });
+    await Promise.all(Array.from(langs, (lang) => loadLanguageModule(lang)));
+    registerLanguageAliases();
+}
+
 const LANG_LABEL = {
     javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python',
     bash: 'Bash', shell: 'Shell', cpp: 'C++', csharp: 'C#', c: 'C',
     json: 'JSON', html: 'HTML', xml: 'XML', css: 'CSS', sql: 'SQL',
     java: 'Java', go: 'Go', rust: 'Rust', kotlin: 'Kotlin', swift: 'Swift',
     latex: 'LaTeX', markdown: 'Markdown', yaml: 'YAML', toml: 'TOML',
-    diff: 'Diff', plaintext: 'Text', text: 'Text', ini: 'INI', dockerfile: 'Dockerfile'
+    diff: 'Diff', plaintext: 'Text', text: 'Text', ini: 'INI', dockerfile: 'Dockerfile',
+    verilog: 'Verilog', systemverilog: 'SystemVerilog', vhdl: 'VHDL',
+    matlab: 'MATLAB', octave: 'Octave', julia: 'Julia', r: 'R',
+    fortran: 'Fortran', mathematica: 'Mathematica', wolfram: 'Wolfram',
+    cuda: 'CUDA', glsl: 'GLSL'
 };
 
 function langLabel(lang) {
@@ -53,6 +122,7 @@ function buildBar(pre) {
 
     const label = document.createElement('span');
     label.className = 'art-code-lang';
+    label.dataset.lang = lang || 'text';
     label.textContent = langLabel(lang);
     bar.appendChild(label);
 
@@ -97,9 +167,10 @@ async function highlightAll(codes) {
         if (!deps || typeof deps.hljs !== 'function') { return; }
         const ok = await deps.hljs();
         if (!ok || !window.hljs || typeof window.hljs.highlightElement !== 'function') { return; }
+        await loadLanguagesFor(codes);
         codes.forEach((code) => {
             if (code.getAttribute('data-art-hljs') === '1') { return; }
-            const m = /language-([a-z0-9_+-]+)/i.exec(code.className);
+            const m = LANGUAGE_RE.exec(code.className);
             const lang = m ? m[1].toLowerCase() : '';
             if (lang && window.hljs.getLanguage && !window.hljs.getLanguage(lang)) { return; }
             try {

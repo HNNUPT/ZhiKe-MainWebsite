@@ -7,18 +7,22 @@
 
 | 文件 | 职责 |
 |---|---|
-| `renderer.js` | 门面：`renderMarkdown` / `renderInlineMarkdown` / `normalizeInput`；脚注预处理与收尾 |
-| `blocks.js` | 块派发：ATX/setext 标题、hr、缩进代码、围栏代码、块数学、引用/callout、列表、表格、段落 |
-| `inline.js` | 行内：转义、行内代码、`\(..\)`/`$..$`/`$$..$$` 数学、强调、删除线、`[[kbd]]`、脚注引用、链接/图片、`<http(s)>`、硬换行 |
-| `lists.js` | 有序/无序/任务列表；嵌套不限；懒续行 |
-| `quotes.js` | 引用块（懒续行）+ callouts（16 内置类型 + kebab 扩展） |
-| `callouts.js` | callout 类型表与中文默认标签 |
-| `footnotes.js` | 脚注：定义扫描/引用登记/编号分配/end 与 inline 两种显示 |
-| `tables.js` | GFM 表格（对齐、转义竖线） |
-| `code.js` | 围栏代码 + 缩进代码 + 块数学（`$$`/`\[`） |
-| `html.js` | token → HTML（唯一输出层） |
-| `scan.js` | 块起点/缩进/hr/setext 判定 |
-| `utils.js` | 转义、URL 白名单、标题 id、语言映射、`resolveUrl`、脚注占位符 |
+| `index.js` | 门面：`renderMarkdown` / `renderInlineMarkdown` / `renderToc` / `collectToc` |
+| `renderer.js` | 兼容旧路径的 re-export，指向 `index.js` |
+| `core/options.js` | `DEFAULTS` / `normalizeOptions` / `normalizeInput` |
+| `core/blocks.js` | 块派发：ATX/setext 标题、hr、缩进代码、围栏代码、块数学、引用/callout、列表、表格、段落 |
+| `core/inline.js` | 行内：转义、行内代码、`\(..\)`/`$..$`/`$$..$$` 数学、强调、删除线、`[[kbd]]`、脚注引用、链接/图片、`<http(s)>`、硬换行 |
+| `core/lists.js` | 有序/无序/任务列表；嵌套不限；懒续行 |
+| `core/quotes.js` | 引用块（懒续行）+ callouts（16 内置类型 + kebab 扩展） |
+| `core/callouts.js` | callout 类型表与中文默认标签 |
+| `core/footnotes.js` | 脚注：定义扫描/引用登记/编号分配/end 与 inline 两种显示 |
+| `core/tables.js` | GFM 表格（对齐、转义竖线） |
+| `core/code.js` | 围栏代码 + 缩进代码 + 块数学（`$$`/`\[`） |
+| `core/scan.js` | 块起点/缩进/hr/setext 判定 |
+| `core/toc.js` | 从 BlockToken 收集 TOC，保留 `inlines` |
+| `core/utils.js` | 转义、URL 白名单、标题 id、语言映射、`resolveUrl`、脚注占位符 |
+| `render/html.js` | token → HTML（唯一输出层；`linkMode:'none'` 展平 TOC 链接） |
+| `render/toc.js` | `renderToc(toc, ctx)` 生成 TOC HTML |
 
 ## 用法
 
@@ -30,7 +34,7 @@ const { html, toc, flags, errors, warnings } =
 // flags: { math, code, tables, callout, footnotes, task }
 ```
 
-- `toc`：`[{ level, id, text }]`
+- `toc`：`[{ level, id, text, inlines, html }]`；`html` 已由 `renderToc` 生成，链接已展平
 - `errors/warnings`：`[{ line, code, message }]`（只收集，不抛）
 - 选项：`math`、`tables`、`headingIds`、`idPrefix`、`footnotes`、`footnoteDisplay('end'|'inline')`、`calloutTitle('default'|'none')`、`baseUrl`
 

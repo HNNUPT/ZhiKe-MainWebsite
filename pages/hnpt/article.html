@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HNPT 专栏 · 实验室：拆解一道 CUPT 题目，从现象到可检验的问题。">
+    <meta name="theme-color" content="#123a63">
+    <title>阅读 · HNPT 专栏</title>
+
+    <script>!function(){try{var t=localStorage.getItem("zzkxs-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}}();</script>
+    <link rel="icon" type="image/png" href="../../favicon/favicon-96x96.png?v=20261022" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon/favicon.svg?v=20261022" />
+    <link rel="shortcut icon" href="../../favicon/favicon.ico?v=20261022" />
+    <link rel="apple-touch-icon" href="../../favicon/apple-touch-icon.png?v=20261022" />
+    <meta name="apple-mobile-web-app-title" content="HNPT 专栏" />
+    <link rel="manifest" href="../../favicon/site.webmanifest?v=20261022" />
+
+    <link rel="stylesheet" type="text/css" href="../../assets/css/hnpt.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/article.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/article-lightbox.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/hnpt-article.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/hnpt-code.css">
+</head>
+<body class="hnpt-page hnpt-reading">
+
+    <a class="hnpt-skip" href="#main">跳至正文</a>
+
+    <!-- ======================= 阅读顶栏 ======================= -->
+    <header class="hnpt-topbar hnpt-reading-topbar">
+        <div class="hnpt-reading-shell hnpt-topbar-inner">
+            <a class="hnpt-back" href="./index.html#lab"><span aria-hidden="true">←</span> 实验室</a>
+            <span class="hnpt-topbar-title">HNPT · 实验室</span>
+            <span class="hnpt-reading-crumb" id="hnptCrumb">READING</span>
+            <button class="hnpt-theme" id="hnptTheme" type="button" aria-label="切换至深色模式" aria-pressed="false">
+                <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+        </div>
+        <span class="hnpt-progress" id="hnptProgress" aria-hidden="true"></span>
+    </header>
+
+    <main id="main" class="hnpt-reading-main">
+        <div class="hnpt-reading-shell">
+
+            <!-- ======================= 期刊头 ======================= -->
+            <header class="hnpt-art-head">
+                <div class="hnpt-art-folio">
+                    <span class="hnpt-art-folio-series" id="artSeries">HNPT · 实验室</span>
+                    <span class="hnpt-art-folio-sep" aria-hidden="true">/</span>
+                    <span id="artNo">L——</span>
+                    <span class="hnpt-art-folio-sep" aria-hidden="true">/</span>
+                    <span id="artKind">READING</span>
+                    <span class="hnpt-art-demo" id="artDemo" hidden>样张 / SAMPLE</span>
+                    <span class="hnpt-art-folio-date" id="artDateTop">—</span>
+                </div>
+
+                <div class="hnpt-art-head-grid">
+                    <div class="hnpt-art-title-col">
+                        <h1 class="hnpt-art-title" id="artTitle" aria-busy="true">正在排版…</h1>
+                        <p class="hnpt-art-title-en" id="artTitleEn" hidden></p>
+
+                        <div class="hnpt-art-abstract" id="artAbstract" hidden>
+                            <p class="hnpt-art-label">摘要 / Abstract</p>
+                            <p class="hnpt-art-summary" id="artSummary"></p>
+                        </div>
+
+                        <div class="hnpt-art-keywords" id="artKeywords" hidden>
+                            <p class="hnpt-art-label">关键词 / Keywords</p>
+                            <ul class="hnpt-art-tags" id="artTags"></ul>
+                        </div>
+                    </div>
+
+                    <aside class="hnpt-art-data" id="artData" aria-label="文章信息">
+                        <div class="hnpt-art-data-row"><span>作者</span><b id="artAuthors">—</b></div>
+                        <div class="hnpt-art-data-row"><span>刊发</span><b id="artMetaDate">—</b></div>
+                        <div class="hnpt-art-data-row"><span>阅读</span><b id="artReading">—</b></div>
+                        <div class="hnpt-art-data-row" id="artEditorsRow" hidden><span>编辑</span><b id="artEditors">—</b></div>
+                        <div class="hnpt-art-data-row" id="artLicenseRow" hidden><span>许可</span><b id="artLicense">—</b></div>
+                    </aside>
+                </div>
+            </header>
+
+            <figure class="hnpt-art-cover" id="artCover" hidden>
+                <img id="artCoverImg" alt="" decoding="async">
+            </figure>
+
+            <!-- ======================= 正文 ======================= -->
+            <div class="hnpt-art-layout" id="artLayout">
+                <div class="hnpt-art-rail" aria-hidden="true">
+                    <span class="hnpt-art-rail-mark">§</span>
+                </div>
+
+                <div class="hnpt-art-main">
+                    <p class="hnpt-art-status" id="artStatus" role="status">正在排版<span class="art-dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
+
+                    <article class="art-page hnpt-art-page" id="artPage" data-rendered="false">
+                        <div class="art-body hnpt-art-body" id="artBody"></div>
+                        <div class="art-error" id="artError" hidden></div>
+                        <noscript>
+                            <p class="art-error">请启用 JavaScript 阅读全文；原文位于 articles/hnpt-lab-01/article.md。</p>
+                        </noscript>
+                    </article>
+
+                    <div class="hnpt-art-end" id="artEnd" hidden>
+                        <section class="hnpt-cite" aria-labelledby="citeLabel">
+                            <div class="hnpt-cite-head">
+                                <p class="hnpt-art-label" id="citeLabel">引用本文 / Cite</p>
+                                <button class="hnpt-cite-copy" id="artCiteCopy" type="button">复制</button>
+                            </div>
+                            <p class="hnpt-cite-text" id="artCiteText"></p>
+                        </section>
+
+                        <nav class="hnpt-art-pn" id="artPn" aria-label="同系列文章" hidden>
+                            <a class="hnpt-art-pn-prev" id="artPrev" href="#"><span>← 上一篇</span><b></b></a>
+                            <a class="hnpt-art-pn-next" id="artNext" href="#"><span>下一篇 →</span><b></b></a>
+                        </nav>
+
+                        <div class="hnpt-art-backrow">
+                            <a class="hnpt-textlink" href="./index.html#lab">← 返回实验室</a>
+                            <a class="hnpt-art-top" href="#main">回到顶部 ↑</a>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="hnpt-art-toc" id="artToc" aria-label="本文目录" hidden>
+                    <div class="hnpt-art-toc-head">
+                        <p class="hnpt-art-toc-title">目录 / Contents</p>
+                        <button class="hnpt-art-toc-close" id="artTocClose" type="button" aria-label="关闭目录">×</button>
+                    </div>
+                    <div class="hnpt-art-toc-body">
+                        <div class="hnpt-art-toc-scroll" id="artTocScroll">
+                            <ol id="artTocList"></ol>
+                        </div>
+                        <span class="hnpt-art-toc-bar" id="artTocBar" aria-hidden="true">
+                            <i class="hnpt-art-toc-thumb" id="artTocThumb"></i>
+                        </span>
+                    </div>
+                </nav>
+                <div class="hnpt-art-toc-overlay" id="artTocOverlay" aria-hidden="true"></div>
+                <button class="hnpt-art-toc-fab" id="artTocFab" type="button" aria-expanded="false" aria-controls="artToc" aria-label="打开目录" hidden>
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 4.5h10M3 8h10M3 11.5h7"/></svg>
+                    <span>目录</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ======================= 页脚 ======================= -->
+    <footer class="hnpt-footer">
+        <div class="hnpt-reading-shell">
+            <div class="hnpt-footer-top">
+                <div class="hnpt-footer-brand">
+                    <p class="mark">HNPT</p>
+                    <p>湖南师范大学 CUPT 竞赛与集训队 · 致知科学社</p>
+                </div>
+                <nav class="hnpt-footer-links" aria-label="页脚导航">
+                    <a href="../../index.html">主站</a>
+                    <a href="./index.html#lab">实验室</a>
+                    <a href="./index.html#archive">往年风采</a>
+                    <a href="./index.html#internal">内部资料</a>
+                </nav>
+            </div>
+            <div class="hnpt-colophon">
+                <span>HNPT · VOL. I · 2026 · 长沙</span>
+                <span>阅读版 · 样张</span>
+                <span>SET IN SERIF &amp; MONO</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="hnpt-toast" id="hnptToast" role="status" aria-live="polite"></div>
+
+    <script src="../../assets/deps/loader.js" data-warm="idle"></script>
+    <script type="module" src="./article.js"></script>
+</body>
+</html>

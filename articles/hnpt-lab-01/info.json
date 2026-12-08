@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "title": "拆解一道 CUPT 题目：从现象到可检验的问题",
+  "titleEn": "From Phenomenon to a Testable Question",
+  "summary": "以校赛题目为例，把一段现象描述拆成可测量、可反驳的物理问题，并给出一份可以直接照做的拆题清单。",
+  "date": "2026-11-12",
+  "updated": "2026-11-12",
+  "authors": ["HNPT 栏目组"],
+  "editors": [],
+  "column": "HNPT 专栏",
+  "series": "实验室",
+  "no": "01",
+  "kind": "GUIDE",
+  "reading": 6,
+  "tags": ["方法论", "校赛", "建模"],
+  "license": "",
+  "draft": false,
+  "demo": true,
+  "featured": true
+}
