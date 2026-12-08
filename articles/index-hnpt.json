@@ -1,8 +1,4 @@
 {
   "schema": 1,
-  "column": "HNPT 专栏",
-  "articles": [
-    "hnpt-lab-01",
-    "transformer-review"
-  ]
+  "column": "HNPT 专栏"
 }
